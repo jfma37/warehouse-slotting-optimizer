@@ -34,6 +34,8 @@ End-to-end Python pipeline that mines product affinities (FP-Growth) from e-comm
 - `data/processed/depot_distances.npy` (Phase 4)
 - `data/processed/distance_matrix.npy` (Phase 4)
 - `data/processed/baseline_metrics.json` (Phase 5)
+- `data/processed/random_layout.json` (Phase 5)
+- `data/processed/abc_layout.json` (Phase 5)
 - `data/processed/evaluation_report.json` (Phase 7)
 - `data/processed/alpha_sweep.csv` (Phase 7)
 
