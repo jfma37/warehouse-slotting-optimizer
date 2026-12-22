@@ -1,0 +1,10 @@
+pandas
+numpy
+mlxtend
+scipy
+networkx
+matplotlib
+seaborn
+plotly
+streamlit
+pytest

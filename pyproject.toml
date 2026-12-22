@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse-slotting-optimizer"
+version = "0.1.0"
+description = "Warehouse slotting optimization via FP-Growth association rule mining and Simulated Annealing."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "numpy",
+    "mlxtend",
+    "scipy",
+    "networkx",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
