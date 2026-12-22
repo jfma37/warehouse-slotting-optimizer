@@ -2,10 +2,10 @@
 
 > An end-to-end operations research and decision-support tool that uses **FP-Growth** market basket analysis and **Simulated Annealing (QAP)** to optimize SKU warehouse layouts—reducing simulated picker travel distance and translating operational gains into projected annual labor savings.
 
-[Live Streamlit Demo](#) · [Architecture](#system-architecture) · [Results](#quantified-impact) · [Quickstart](#quickstart)
+[Live Streamlit Demo](https://jfma37-warehouse-slotting-optimizer.streamlit.app/) · [Architecture](#system-architecture) · [Results](#quantified-impact) · [Quickstart](#quickstart)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![Streamlit App](https://img.shields.io/badge/Streamlit-Launch%20Demo-FF4B4B.svg)](https://streamlit.io/cloud)
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Launch%20Demo-FF4B4B.svg)](https://jfma37-warehouse-slotting-optimizer.streamlit.app/)
 [![Tests](https://img.shields.io/badge/pytest-29%20passed-brightgreen.svg)](#quickstart)
 
 ---
