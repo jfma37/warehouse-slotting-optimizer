@@ -1,10 +1,12 @@
-# Warehouse Slotting Optimizer via Association Rule Mining
+# Warehouse Slotting Optimizer
+
+> An end-to-end operations research and decision-support tool that uses **FP-Growth** market basket analysis and **Simulated Annealing (QAP)** to optimize SKU warehouse layouts—reducing simulated picker travel distance and translating operational gains into projected annual labor savings.
+
+[Live Streamlit Demo](#) · [Architecture](#system-architecture) · [Results](#quantified-impact) · [Quickstart](#quickstart)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit App](https://img.shields.io/badge/Streamlit-Launch%20Demo-FF4B4B.svg)](https://streamlit.io/cloud)
 [![Tests](https://img.shields.io/badge/pytest-29%20passed-brightgreen.svg)](#quickstart)
-
-**End-to-end operations research pipeline that mines SKU co-purchase affinities (FP-Growth) from e-commerce order history, optimizes 2D multi-aisle warehouse slotting via Simulated Annealing (QAP surrogate), and proves 10.7%–13.3% picker travel distance reduction on unseen holdout orders.**
 
 ---
 
@@ -16,7 +18,8 @@ Order picking accounts for over 50% of warehouse operating labor, and walking ti
 ### Methodology
 Using `541,909` raw transactions from the **UCI Online Retail** dataset (`155,691` cleaned rows scoped to the top `200` SKUs across `17,171` unique orders), we enforce a strict chronological **75% train (`12,878` orders) / 25% test (`4,293` unseen orders)** split with zero order leakage. Training baskets feed **FP-Growth** (`5,813` frequent itemsets, `8,997` association rules) and a symmetric `200 × 200` raw co-occurrence affinity matrix. A **Simulated Annealing** solver with $O(N)$ incremental swap deltas optimizes a scale-invariant Quadratic Assignment Problem (QAP) objective over a realistic 10-aisle × 10-bay (`200`-slot, `16.5 m` aisle) warehouse grid, evaluated strictly out-of-sample with a deterministic Nearest-Neighbor TSP picker simulator.
 
-### Quantified Out-of-Sample Impact (`4,293` Unseen Test Orders)
+### Quantified Impact
+*Evaluated strictly out-of-sample on `4,293` unseen holdout orders (`2011-10-11` → `2011-12-09`):*
 
 | Strategy | Total Distance (m) | Avg / Order (m) | Median / Order (m) | P95 / Order (m) | vs. Random Mean | vs. ABC Baseline |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
