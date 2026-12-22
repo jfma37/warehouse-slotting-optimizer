@@ -12,6 +12,8 @@ requires-python = ">=3.11"
 dependencies = [
     "pandas",
     "numpy",
+    "openpyxl",
+    "pyarrow",
     "mlxtend",
     "scipy",
     "networkx",

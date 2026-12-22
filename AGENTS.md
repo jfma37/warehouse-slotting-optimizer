@@ -26,6 +26,7 @@ End-to-end Python pipeline that mines product affinities (FP-Growth) from e-comm
 ## Processed Data Artifacts (update as phases complete)
 - `data/processed/train_orders.parquet` (Phase 2)
 - `data/processed/test_orders.parquet` (Phase 2)
+- `data/processed/eda_summary.json` (Phase 2)
 - `data/processed/association_rules.csv` (Phase 3)
 - `data/processed/affinity_matrix.parquet` (Phase 3)
 - `data/processed/sku_velocity.csv` (Phase 3)

@@ -1,5 +1,7 @@
 pandas
 numpy
+openpyxl
+pyarrow
 mlxtend
 scipy
 networkx
