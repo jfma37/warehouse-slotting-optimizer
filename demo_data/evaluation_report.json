@@ -1,0 +1,188 @@
+{
+  "head_to_head": {
+    "random_seed_42": {
+      "total_distance": 475122.0,
+      "avg_distance_per_order": 110.6737,
+      "median_distance_per_order": 105.0,
+      "p95_distance_per_order": 201.0,
+      "num_orders_evaluated": 4293
+    },
+    "random_5seed_mean": {
+      "total_distance": 476113.2,
+      "avg_distance_per_order": 110.9046,
+      "median_distance_per_order": 105.0,
+      "p95_distance_per_order": 203.4,
+      "num_orders_evaluated": 4293
+    },
+    "abc_velocity": {
+      "total_distance": 462822.0,
+      "avg_distance_per_order": 107.8085,
+      "median_distance_per_order": 102.0,
+      "p95_distance_per_order": 198.0,
+      "num_orders_evaluated": 4293
+    },
+    "optimized_default_alpha_0_5": {
+      "total_distance": 425172.0,
+      "avg_distance_per_order": 99.0384,
+      "median_distance_per_order": 93.0,
+      "p95_distance_per_order": 180.0,
+      "num_orders_evaluated": 4293
+    },
+    "optimized_best_alpha": {
+      "alpha": 1.0,
+      "total_distance": 412734.0,
+      "avg_distance_per_order": 96.1412,
+      "median_distance_per_order": 90.0,
+      "p95_distance_per_order": 174.0,
+      "num_orders_evaluated": 4293
+    }
+  },
+  "reductions_pct": {
+    "optimized_default_vs_random_mean_pct": 10.6994,
+    "optimized_default_vs_random_seed42_pct": 10.5131,
+    "optimized_default_vs_abc_pct": 8.1349,
+    "best_alpha_vs_random_mean_pct": 13.3118,
+    "best_alpha_vs_abc_pct": 10.8223
+  },
+  "best_out_of_sample_alpha": 1.0,
+  "alpha_sweep": [
+    {
+      "alpha": 0.0,
+      "train_velocity_cost": 2022013.5,
+      "train_affinity_cost": 22298011.5,
+      "test_total_distance": 462822.0,
+      "test_avg_distance_per_order": 107.8085,
+      "test_median_distance_per_order": 102.0,
+      "test_p95_distance_per_order": 198.0,
+      "pct_vs_abc": 0.0
+    },
+    {
+      "alpha": 0.2,
+      "train_velocity_cost": 2027259.0,
+      "train_affinity_cost": 21069988.5,
+      "test_total_distance": 437442.0,
+      "test_avg_distance_per_order": 101.8966,
+      "test_median_distance_per_order": 96.0,
+      "test_p95_distance_per_order": 186.0,
+      "pct_vs_abc": -5.4837
+    },
+    {
+      "alpha": 0.4,
+      "train_velocity_cost": 2042299.5,
+      "train_affinity_cost": 20641681.5,
+      "test_total_distance": 432762.0,
+      "test_avg_distance_per_order": 100.8064,
+      "test_median_distance_per_order": 96.0,
+      "test_p95_distance_per_order": 183.0,
+      "pct_vs_abc": -6.4949
+    },
+    {
+      "alpha": 0.6,
+      "train_velocity_cost": 2082487.5,
+      "train_affinity_cost": 20302015.5,
+      "test_total_distance": 430167.0,
+      "test_avg_distance_per_order": 100.202,
+      "test_median_distance_per_order": 96.0,
+      "test_p95_distance_per_order": 183.0,
+      "pct_vs_abc": -7.0556
+    },
+    {
+      "alpha": 0.8,
+      "train_velocity_cost": 2187729.0,
+      "train_affinity_cost": 19709929.5,
+      "test_total_distance": 420261.0,
+      "test_avg_distance_per_order": 97.8945,
+      "test_median_distance_per_order": 93.0,
+      "test_p95_distance_per_order": 177.0,
+      "pct_vs_abc": -9.196
+    },
+    {
+      "alpha": 1.0,
+      "train_velocity_cost": 2496870.0,
+      "train_affinity_cost": 19435318.5,
+      "test_total_distance": 412734.0,
+      "test_avg_distance_per_order": 96.1412,
+      "test_median_distance_per_order": 90.0,
+      "test_p95_distance_per_order": 174.0,
+      "pct_vs_abc": -10.8223
+    }
+  ],
+  "economic_impact": {
+    "optimized_default_vs_random_mean": {
+      "assumptions": {
+        "walking_speed_m_per_s": 1.2,
+        "hourly_labor_cost": 22.0,
+        "currency": "USD",
+        "annualization_method": "calendar_days",
+        "test_period_days": 59.0111,
+        "num_test_orders": 4293,
+        "annual_order_volume": null,
+        "annual_factor": 6.1853
+      },
+      "results": {
+        "distance_saved_test_period_m": 50941.2,
+        "hours_saved_test_period": 11.7919,
+        "projected_annual_distance_saved_m": 315085.37,
+        "projected_annual_hours_saved": 72.94,
+        "projected_annual_cost_savings": 1604.6
+      }
+    },
+    "optimized_default_vs_abc": {
+      "assumptions": {
+        "walking_speed_m_per_s": 1.2,
+        "hourly_labor_cost": 22.0,
+        "currency": "USD",
+        "annualization_method": "calendar_days",
+        "test_period_days": 59.0111,
+        "num_test_orders": 4293,
+        "annual_order_volume": null,
+        "annual_factor": 6.1853
+      },
+      "results": {
+        "distance_saved_test_period_m": 37650.0,
+        "hours_saved_test_period": 8.7153,
+        "projected_annual_distance_saved_m": 232875.64,
+        "projected_annual_hours_saved": 53.91,
+        "projected_annual_cost_savings": 1185.94
+      }
+    },
+    "best_alpha_vs_random_mean": {
+      "assumptions": {
+        "walking_speed_m_per_s": 1.2,
+        "hourly_labor_cost": 22.0,
+        "currency": "USD",
+        "annualization_method": "calendar_days",
+        "test_period_days": 59.0111,
+        "num_test_orders": 4293,
+        "annual_order_volume": null,
+        "annual_factor": 6.1853
+      },
+      "results": {
+        "distance_saved_test_period_m": 63379.2,
+        "hours_saved_test_period": 14.6711,
+        "projected_annual_distance_saved_m": 392017.83,
+        "projected_annual_hours_saved": 90.74,
+        "projected_annual_cost_savings": 1996.39
+      }
+    },
+    "best_alpha_vs_abc": {
+      "assumptions": {
+        "walking_speed_m_per_s": 1.2,
+        "hourly_labor_cost": 22.0,
+        "currency": "USD",
+        "annualization_method": "calendar_days",
+        "test_period_days": 59.0111,
+        "num_test_orders": 4293,
+        "annual_order_volume": null,
+        "annual_factor": 6.1853
+      },
+      "results": {
+        "distance_saved_test_period_m": 50088.0,
+        "hours_saved_test_period": 11.5944,
+        "projected_annual_distance_saved_m": 309808.1,
+        "projected_annual_hours_saved": 71.71,
+        "projected_annual_cost_savings": 1577.73
+      }
+    }
+  }
+}

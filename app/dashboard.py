@@ -18,32 +18,50 @@ from plotly.subplots import make_subplots
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+DEMO_DATA_DIR = PROJECT_ROOT / "demo_data"
 SIDE_OFFSET_M = 0.38
 
 
+def resolve_data_dir(
+    processed_dir: Path = PROCESSED_DIR,
+    demo_dir: Path = DEMO_DATA_DIR,
+) -> Path:
+    """Return ``data/processed/`` when populated locally, else fall back to ``demo_data/``."""
+    if (processed_dir / "evaluation_report.json").exists():
+        return processed_dir
+    if (demo_dir / "evaluation_report.json").exists():
+        return demo_dir
+    raise FileNotFoundError(
+        f"Dashboard artifacts not found in {processed_dir} or {demo_dir}. "
+        "Run the pipeline or ensure demo_data/ is present."
+    )
+
+
 @st.cache_data(show_spinner=False)
-def load_dashboard_artifacts(processed_dir: Path = PROCESSED_DIR) -> dict[str, Any]:
-    """Load all precomputed JSON, CSV, and Parquet artifacts from ``data/processed/``."""
-    with (processed_dir / "evaluation_report.json").open("r", encoding="utf-8") as fh:
+def load_dashboard_artifacts(data_dir: Path | None = None) -> dict[str, Any]:
+    """Load all precomputed JSON, CSV, and Parquet artifacts from ``data_dir``."""
+    resolved_dir = data_dir if data_dir is not None else resolve_data_dir()
+    with (resolved_dir / "evaluation_report.json").open("r", encoding="utf-8") as fh:
         eval_report = json.load(fh)
-    with (processed_dir / "random_layout.json").open("r", encoding="utf-8") as fh:
+    with (resolved_dir / "random_layout.json").open("r", encoding="utf-8") as fh:
         random_layout = {str(k): int(v) for k, v in json.load(fh).items()}
-    with (processed_dir / "abc_layout.json").open("r", encoding="utf-8") as fh:
+    with (resolved_dir / "abc_layout.json").open("r", encoding="utf-8") as fh:
         abc_layout = {str(k): int(v) for k, v in json.load(fh).items()}
-    with (processed_dir / "optimized_layout.json").open("r", encoding="utf-8") as fh:
+    with (resolved_dir / "optimized_layout.json").open("r", encoding="utf-8") as fh:
         optimized_layout = {str(k): int(v) for k, v in json.load(fh).items()}
 
-    slots_df = pd.read_csv(processed_dir / "warehouse_slots.csv")
-    velocity_df = pd.read_csv(processed_dir / "sku_velocity.csv", dtype={"StockCode": str})
-    alpha_sweep_df = pd.read_csv(processed_dir / "alpha_sweep.csv")
-    convergence_df = pd.read_csv(processed_dir / "sa_convergence.csv")
+    slots_df = pd.read_csv(resolved_dir / "warehouse_slots.csv")
+    velocity_df = pd.read_csv(resolved_dir / "sku_velocity.csv", dtype={"StockCode": str})
+    alpha_sweep_df = pd.read_csv(resolved_dir / "alpha_sweep.csv")
+    convergence_df = pd.read_csv(resolved_dir / "sa_convergence.csv")
     rules_df = pd.read_csv(
-        processed_dir / "association_rules.csv",
+        resolved_dir / "association_rules.csv",
         dtype={"antecedents": str, "consequents": str},
     )
-    affinity_df = pd.read_parquet(processed_dir / "affinity_matrix.parquet")
+    affinity_df = pd.read_parquet(resolved_dir / "affinity_matrix.parquet")
 
     return {
+        "data_source": resolved_dir.name,
         "eval_report": eval_report,
         "random_layout": random_layout,
         "abc_layout": abc_layout,
@@ -356,7 +374,8 @@ def main() -> None:
         f"- **Loaded Labor Cost:** `{assumptions['hourly_labor_cost']:.2f} {currency}/hr`\n"
         f"- **Test Holdout Span:** `{assumptions['test_period_days']:.2f} days` "
         f"(`{assumptions['num_test_orders']:,}` orders)\n"
-        f"- **Annualization Factor:** `{assumptions['annual_factor']:.4f}×`"
+        f"- **Annualization Factor:** `{assumptions['annual_factor']:.4f}×`\n"
+        f"- **Artifact Source:** `{artifacts['data_source']}/`"
     )
 
     # Title
